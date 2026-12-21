@@ -16,6 +16,7 @@ export const TITLES = [
   "Aspiring Software Developer",
   "Python Programmer",
   "Future AI & ML Engineer",
+  "Future Software Engineer",
 ] as const;
 
 export const INTRO =
