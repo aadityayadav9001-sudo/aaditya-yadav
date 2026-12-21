@@ -81,10 +81,14 @@ export function Contact() {
   );
 
   return (
-    <Section id="contact" eyebrow="Get in touch" title="Let's Connect">
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
-        <Reveal>
-          <p className="text-xl leading-relaxed text-foreground lg:text-2xl">
+    <Section id="contact" index="06" eyebrow="Get in touch" title="Let's Connect">
+      <div className="bg-hero relative grid gap-10 overflow-hidden rounded-[2rem] p-6 shadow-card lg:grid-cols-[1fr_1.2fr] lg:gap-16 lg:p-14">
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-40 -right-24 size-[28rem] rounded-full bg-primary-glow/40 blur-[120px]"
+        />
+        <Reveal className="relative">
+          <p className="text-2xl leading-snug tracking-tight text-foreground lg:text-4xl">
             Have an interesting project or collaboration opportunity? I'd love to connect with you!
           </p>
           <div className="mt-10 space-y-4">
@@ -96,7 +100,7 @@ export function Contact() {
                 <Mail className="size-5" aria-hidden="true" />
               </span>
               <span className="min-w-0">
-                <span className="block text-sm text-muted-foreground">Email</span>
+                <span className="block text-sm text-foreground/80">Email</span>
                 <span className="block truncate font-medium">{EMAIL}</span>
               </span>
             </a>
@@ -110,15 +114,15 @@ export function Contact() {
                 <LinkedInIcon className="size-5" />
               </span>
               <span className="min-w-0">
-                <span className="block text-sm text-muted-foreground">LinkedIn</span>
+                <span className="block text-sm text-foreground/80">LinkedIn</span>
                 <span className="block truncate font-medium">linkedin.com/in/aaditya-yadav</span>
               </span>
             </a>
           </div>
         </Reveal>
 
-        <Reveal delay={120}>
-          <form onSubmit={onSubmit} noValidate className="glass space-y-5 rounded-3xl p-6 lg:p-10">
+        <Reveal delay={120} className="relative">
+          <form onSubmit={onSubmit} noValidate className="space-y-5 rounded-3xl border border-border bg-background/70 p-6 shadow-card backdrop-blur-xl lg:p-10">
             <div className="grid gap-5 sm:grid-cols-2">
               {field("name", "Name", "text", "name")}
               {field("email", "Email", "email", "email")}

@@ -34,6 +34,12 @@ export const EDUCATION = [
   { label: "Status", value: "Currently Pursuing" },
 ] as const;
 
+export const FACTS = [
+  { value: "1st", label: "Position in a hackathon" },
+  { value: "3", label: "MathWorks certifications" },
+  { value: "2030", label: "Graduating year" },
+] as const;
+
 export type SkillLevel = "Beginner" | "Learning" | "Developing";
 
 export const SKILLS: ReadonlyArray<{ name: string; level: SkillLevel; mark: string }> = [
