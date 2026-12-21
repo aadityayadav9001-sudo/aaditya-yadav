@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 
-import projectImage from "@/assets/smart-room-monitor.jpg.asset.json";
 import {
   ABOUT,
   ACTIVITIES,
@@ -22,7 +21,7 @@ import {
   FACTS,
   FUSION_CERTIFICATE,
   HACKATHON,
-  PROJECT,
+  PROJECTS,
   SERVICES,
   SKILLS,
   type SkillLevel,
@@ -169,61 +168,100 @@ export function Skills() {
 export function Projects() {
   return (
     <Section id="projects" index="03" eyebrow="Selected work" title="Featured Projects">
-      <Reveal>
-        <article className="glass group grid overflow-hidden rounded-[2rem] transition-shadow duration-500 hover:shadow-glow lg:grid-cols-2">
-          <div className="relative aspect-4/3 overflow-hidden lg:aspect-auto lg:min-h-[520px]">
-            <img
-              src={projectImage.url}
-              alt="ESP32 board wired to a gas sensor and a temperature sensor on a breadboard"
-              loading="lazy"
-              width={1280}
-              height={960}
-              className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-linear-to-t from-background/80 via-transparent to-transparent"
-            />
-            <span className="glass absolute left-5 top-5 rounded-full px-4 py-1.5 text-xs font-medium">
-              IoT · Hardware
-            </span>
-            <span
-              aria-hidden="true"
-              className="absolute bottom-3 left-5 font-display text-8xl font-medium tracking-[-0.06em] text-foreground/90"
+      <div className="grid gap-8">
+        {PROJECTS.map((project, i) => (
+          <Reveal key={project.title}>
+            <article
+              data-testid="project-card"
+              className="glass group grid overflow-hidden rounded-[2rem] transition-shadow duration-500 hover:shadow-glow lg:grid-cols-2"
             >
-              01
-            </span>
-          </div>
-          <div className="p-7 lg:p-12">
-            <h3 className="text-3xl font-medium tracking-tight lg:text-4xl">{PROJECT.title}</h3>
-            <p className="mt-4 text-lg text-foreground/90">{PROJECT.summary}</p>
-            <p className="mt-3 leading-relaxed text-muted-foreground">{PROJECT.detail}</p>
+              <div className="relative aspect-4/3 overflow-hidden lg:aspect-auto lg:min-h-[520px]">
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  loading="lazy"
+                  width={project.imageWidth}
+                  height={project.imageHeight}
+                  className={cn(
+                    "absolute inset-0 size-full transition-transform duration-700",
+                    project.imageFit === "cover"
+                      ? "object-cover group-hover:scale-105"
+                      : "object-contain p-6 pt-16 lg:p-10",
+                  )}
+                />
+                {project.imageFit === "cover" && (
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-linear-to-t from-background/80 via-transparent to-transparent"
+                  />
+                )}
+                <span className="glass absolute left-5 top-5 rounded-full px-4 py-1.5 text-xs font-medium">
+                  {project.tag}
+                </span>
+                {project.imageFit === "cover" && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-3 left-5 font-display text-8xl font-medium tracking-[-0.06em] text-foreground/90"
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                )}
+              </div>
+              <div className="p-7 lg:p-12">
+                {project.imageFit === "contain" && (
+                  <span
+                    aria-hidden="true"
+                    className="font-display text-6xl font-medium tracking-[-0.06em] text-primary"
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                )}
+                <h3
+                  className={cn(
+                    "text-3xl font-medium tracking-tight lg:text-4xl",
+                    project.imageFit === "contain" && "mt-4",
+                  )}
+                >
+                  {project.title}
+                </h3>
+                <p className="mt-4 text-lg text-foreground/90">{project.summary}</p>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{project.detail}</p>
 
-            <h4 className="mt-8 text-sm font-medium uppercase tracking-[0.18em] text-primary">
-              Features
-            </h4>
-            <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
-              {PROJECT.features.map((f) => (
-                <li key={f} className="flex items-start gap-2 text-sm text-foreground/90">
-                  <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-                  {f}
-                </li>
-              ))}
-            </ul>
+                {project.list.length > 0 && (
+                  <>
+                    <h4 className="mt-8 text-sm font-medium uppercase tracking-[0.18em] text-primary">
+                      {project.listTitle}
+                    </h4>
+                    <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                      {project.list.map((f) => (
+                        <li key={f} className="flex items-start gap-2 text-sm text-foreground/90">
+                          <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                          {f}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
 
-            <h4 className="mt-8 text-sm font-medium uppercase tracking-[0.18em] text-primary">
-              Technologies
-            </h4>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {PROJECT.tech.map((t) => (
-                <li key={t} className="rounded-full border border-border px-3 py-1.5 text-sm">
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </article>
-      </Reveal>
+                {project.tech.length > 0 && (
+                  <>
+                    <h4 className="mt-8 text-sm font-medium uppercase tracking-[0.18em] text-primary">
+                      Technologies
+                    </h4>
+                    <ul className="mt-4 flex flex-wrap gap-2">
+                      {project.tech.map((t) => (
+                        <li key={t} className="rounded-full border border-border px-3 py-1.5 text-sm">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </div>
+            </article>
+          </Reveal>
+        ))}
+      </div>
     </Section>
   );
 }

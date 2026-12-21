@@ -2,6 +2,7 @@ import fusionCertificate from "@/assets/fusion-hardware-hackathon-certificate.jp
 import hackathonCertificate from "@/assets/hackathon-certificate.jpg.asset.json";
 import machineLearningOnramp from "@/assets/machine-learning-onramp-certificate.jpg.asset.json";
 import matlabOnramp from "@/assets/matlab-onramp-certificate.jpg.asset.json";
+import smartRoomMonitor from "@/assets/smart-room-monitor.jpg.asset.json";
 import vectorsMatrices from "@/assets/vectors-matrices-certificate.jpg.asset.json";
 
 export const EMAIL = "aadityayadav9001@gmail.com";
@@ -59,27 +60,76 @@ export const SKILLS: ReadonlyArray<{ name: string; level: SkillLevel; mark: stri
   { name: "Machine Learning", level: "Beginner", mark: "ML" },
 ];
 
-export const PROJECT = {
-  title: "Smart Room Monitoring System",
-  summary:
-    "An IoT-based smart room monitoring solution designed to monitor environmental conditions and detect potentially hazardous gas or smoke.",
-  detail:
-    "An ESP32 reads an MQ-2 gas and smoke sensor and a DHT11 temperature and humidity sensor, and shows the live readings on a monitoring dashboard. When gas or smoke is detected, an LED lights up as an alert.",
-  tech: [
-    "ESP32",
-    "MQ-2 Gas and Smoke Sensor",
-    "DHT11 Temperature and Humidity Sensor",
-    "Arduino IDE",
-    "Monitoring Dashboard",
-  ],
-  features: [
-    "Gas and smoke detection",
-    "Temperature monitoring",
-    "Humidity monitoring",
-    "Real-time sensor data monitoring",
-    "LED-based alert indication",
-  ],
-} as const;
+export type Project = {
+  title: string;
+  tag: string;
+  summary: string;
+  detail: string;
+  image: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
+  /** "cover" fills the picture area; "contain" shows the whole picture, for documents. */
+  imageFit: "cover" | "contain";
+  /** Heading and items of the checklist; an empty list hides it. */
+  listTitle: string;
+  list: readonly string[];
+  /** An empty list hides the Technologies block. */
+  tech: readonly string[];
+};
+
+export const PROJECTS: readonly Project[] = [
+  {
+    title: "Smart Room Monitoring System",
+    tag: "IoT · Hardware",
+    summary:
+      "An IoT-based smart room monitoring solution designed to monitor environmental conditions and detect potentially hazardous gas or smoke.",
+    detail:
+      "An ESP32 reads an MQ-2 gas and smoke sensor and a DHT11 temperature and humidity sensor, and shows the live readings on a monitoring dashboard. When gas or smoke is detected, an LED lights up as an alert.",
+    image: smartRoomMonitor.url,
+    imageAlt: "ESP32 board wired to a gas sensor and a temperature sensor on a breadboard",
+    imageWidth: 1280,
+    imageHeight: 960,
+    imageFit: "cover",
+    listTitle: "Features",
+    list: [
+      "Gas and smoke detection",
+      "Temperature monitoring",
+      "Humidity monitoring",
+      "Real-time sensor data monitoring",
+      "LED-based alert indication",
+    ],
+    tech: [
+      "ESP32",
+      "MQ-2 Gas and Smoke Sensor",
+      "DHT11 Temperature and Humidity Sensor",
+      "Arduino IDE",
+      "Monitoring Dashboard",
+    ],
+  },
+  {
+    title: "Hardware Hackathon – FUSION 2026",
+    tag: "Hackathon · Hardware",
+    summary:
+      "A hardware build made in 24 hours at FUSION 2026, the hardware hackathon at KPR Institute of Engineering and Technology.",
+    detail:
+      "Took part under the Healthcare and Assistive Technology theme and received a Certificate of Participation.",
+    image: fusionCertificate.url,
+    imageAlt:
+      "Certificate of Participation in FUSION 2026, the 24-Hours Hardware Hackathon at KPR Institute of Engineering and Technology",
+    imageWidth: 723,
+    imageHeight: 512,
+    imageFit: "contain",
+    listTitle: "Event",
+    list: [
+      "24-hour hardware hackathon",
+      "Theme 2: Healthcare and Assistive Technology",
+      "Department of First Year Engineering, KPRIET",
+      "04–05 December 2026",
+    ],
+    tech: [],
+  },
+];
 
 export const SERVICES = [
   {
