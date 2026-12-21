@@ -20,6 +20,7 @@ import {
   CERTIFICATIONS,
   EDUCATION,
   FACTS,
+  HACKATHON,
   PROJECT,
   SERVICES,
   SKILLS,
@@ -268,11 +269,29 @@ export function Achievements() {
             />
             <Trophy className="relative size-10 text-foreground" aria-hidden="true" />
             <p className="mt-8 text-sm font-medium uppercase tracking-[0.2em] text-foreground/85">
-              Hackathon Achievement
+              {HACKATHON.label}
             </p>
-            <h3 className="mt-3 text-6xl font-medium tracking-[-0.05em] sm:text-8xl">1st Position</h3>
-            <p className="mt-4 text-xl text-foreground">Hackathon Winner</p>
-            <p className="mt-1 text-foreground/85">KPRIET International Student Council</p>
+            <h3 className="mt-3 text-6xl font-medium tracking-[-0.05em] sm:text-8xl">
+              {HACKATHON.title}
+            </h3>
+            <p className="mt-4 text-xl text-foreground">{HACKATHON.subtitle}</p>
+            <p className="mt-1 text-foreground/85">{HACKATHON.organiser}</p>
+            <a
+              href={HACKATHON.image}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Open the hackathon certificate"
+              className="relative mt-8 block overflow-hidden rounded-2xl border border-foreground/20 shadow-card"
+            >
+              <img
+                src={HACKATHON.image}
+                alt="Certificate of Appreciation from KPR Institute of Engineering and Technology for securing 1st position in the hackathon"
+                loading="lazy"
+                width={1280}
+                height={960}
+                className="aspect-4/3 w-full object-cover transition-transform duration-500 hover:scale-105"
+              />
+            </a>
           </div>
         </Reveal>
         <Reveal delay={100}>
@@ -298,7 +317,7 @@ export function Achievements() {
           <li key={c.name}>
             <Reveal delay={i * 80} className="h-full">
               <div className="glass glass-hover flex h-full flex-col overflow-hidden rounded-3xl">
-                <div className="relative aspect-4/3 overflow-hidden border-b border-border bg-foreground/5">
+                <div className="relative aspect-7/5 overflow-hidden border-b border-border bg-foreground/5">
                   {c.image ? (
                     <a
                       href={c.image}
@@ -311,8 +330,8 @@ export function Achievements() {
                         src={c.image}
                         alt={`${c.name} certificate from ${c.issuer}`}
                         loading="lazy"
-                        width={1200}
-                        height={900}
+                        width={1754}
+                        height={1240}
                         className="size-full object-cover transition-transform duration-500 hover:scale-105"
                       />
                     </a>

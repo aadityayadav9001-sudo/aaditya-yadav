@@ -1,3 +1,7 @@
+import hackathonCertificate from "@/assets/hackathon-certificate.jpg.asset.json";
+import matlabOnramp from "@/assets/matlab-onramp-certificate.jpg.asset.json";
+import vectorsMatrices from "@/assets/vectors-matrices-certificate.jpg.asset.json";
+
 export const EMAIL = "aadityayadav9001@gmail.com";
 export const LINKEDIN = "https://www.linkedin.com/in/aaditya-yadav-8755213a2/";
 
@@ -94,6 +98,14 @@ export const SERVICES = [
   },
 ] as const;
 
+export const HACKATHON = {
+  label: "Hackathon Achievement",
+  title: "1st Position",
+  subtitle: "Hackathon Winner",
+  organiser: "KPRIET International Student Council",
+  image: hackathonCertificate.url,
+} as const;
+
 export const ACTIVITIES = [
   "FUSION 2026 – 24-Hours Hardware Hackathon",
   "Healthcare and Assistive Technology theme",
@@ -112,7 +124,12 @@ export type Certification = {
 export const CERTIFICATE_SLOT_TEXT = "Certificate image coming soon";
 
 export const CERTIFICATIONS: ReadonlyArray<Certification> = [
-  { name: "MATLAB Onramp", issuer: "MathWorks", note: "", image: null },
-  { name: "Calculations with Vectors and Matrices", issuer: "MathWorks", note: "", image: null },
+  { name: "MATLAB Onramp", issuer: "MathWorks", note: "100% completed", image: matlabOnramp.url },
+  {
+    name: "Calculations with Vectors and Matrices",
+    issuer: "MathWorks",
+    note: "100% completed",
+    image: vectorsMatrices.url,
+  },
   { name: "Machine Learning Onramp", issuer: "MathWorks", note: "100% completed", image: null },
 ];
