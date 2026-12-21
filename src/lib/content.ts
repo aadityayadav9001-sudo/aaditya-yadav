@@ -13,11 +13,9 @@ export const NAV_LINKS = [
 
 export const TITLES = [
   "Computer Science Engineering Student",
-  "Aspiring Software Developer",
   "Python Programmer",
   "Future AI & ML Engineer",
   "Future Software Engineer",
-  "Software Engineer",
 ] as const;
 
 export const INTRO =
