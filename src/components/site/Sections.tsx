@@ -5,6 +5,7 @@ import {
   Code2,
   Cpu,
   GraduationCap,
+  ImagePlus,
   Lightbulb,
   Terminal,
   Trophy,
@@ -15,6 +16,7 @@ import projectImage from "@/assets/smart-room-monitor.jpg.asset.json";
 import {
   ABOUT,
   ACTIVITIES,
+  CERTIFICATE_SLOT_TEXT,
   CERTIFICATIONS,
   EDUCATION,
   FACTS,
@@ -295,17 +297,55 @@ export function Achievements() {
         {CERTIFICATIONS.map((c, i) => (
           <li key={c.name}>
             <Reveal delay={i * 80} className="h-full">
-              <div className="glass glass-hover flex h-full flex-col rounded-3xl p-7">
-                <span className="bg-gradient-primary grid size-12 place-items-center rounded-2xl text-primary-foreground">
-                  <Award className="size-6" aria-hidden="true" />
-                </span>
-                <h4 className="mt-6 text-xl font-medium tracking-tight">{c.name}</h4>
-                <p className="mt-1 text-muted-foreground">{c.issuer}</p>
-                {c.note && (
-                  <p className="mt-5 w-fit rounded-full border border-primary/60 px-3 py-1 text-sm text-primary-glow">
-                    {c.note}
-                  </p>
-                )}
+              <div className="glass glass-hover flex h-full flex-col overflow-hidden rounded-3xl">
+                <div className="relative aspect-4/3 overflow-hidden border-b border-border bg-foreground/5">
+                  {c.image ? (
+                    <a
+                      href={c.image}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Open the ${c.name} certificate`}
+                      className="block size-full"
+                    >
+                      <img
+                        src={c.image}
+                        alt={`${c.name} certificate from ${c.issuer}`}
+                        loading="lazy"
+                        width={1200}
+                        height={900}
+                        className="size-full object-cover transition-transform duration-500 hover:scale-105"
+                      />
+                    </a>
+                  ) : (
+                    <div
+                      data-testid="certificate-slot"
+                      className="absolute inset-4 grid place-items-center rounded-2xl border border-dashed border-foreground/25 text-center"
+                    >
+                      <div>
+                        <ImagePlus className="mx-auto size-8 text-primary" aria-hidden="true" />
+                        <p className="mt-3 px-4 text-sm text-muted-foreground">
+                          {CERTIFICATE_SLOT_TEXT}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+                <div className="flex flex-1 flex-col p-7">
+                  <div className="flex items-start gap-4">
+                    <span className="bg-gradient-primary grid size-12 shrink-0 place-items-center rounded-2xl text-primary-foreground">
+                      <Award className="size-6" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <h4 className="text-xl font-medium tracking-tight">{c.name}</h4>
+                      <p className="mt-1 text-muted-foreground">{c.issuer}</p>
+                    </div>
+                  </div>
+                  {c.note && (
+                    <p className="mt-5 w-fit rounded-full border border-primary/60 px-3 py-1 text-sm text-primary-glow">
+                      {c.note}
+                    </p>
+                  )}
+                </div>
               </div>
             </Reveal>
           </li>

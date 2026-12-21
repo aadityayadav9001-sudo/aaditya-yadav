@@ -100,8 +100,19 @@ export const ACTIVITIES = [
   "Project Expo – Hot Air Balloon",
 ] as const;
 
-export const CERTIFICATIONS = [
-  { name: "MATLAB Onramp", issuer: "MathWorks", note: "" },
-  { name: "Calculations with Vectors and Matrices", issuer: "MathWorks", note: "" },
-  { name: "Machine Learning Onramp", issuer: "MathWorks", note: "100% completed" },
-] as const;
+// To show a certificate, upload its picture as an asset and set `image` to the
+// imported pointer's url (e.g. `image: matlabOnramp.url`). `null` shows an empty slot.
+export type Certification = {
+  name: string;
+  issuer: string;
+  note: string;
+  image: string | null;
+};
+
+export const CERTIFICATE_SLOT_TEXT = "Certificate image coming soon";
+
+export const CERTIFICATIONS: ReadonlyArray<Certification> = [
+  { name: "MATLAB Onramp", issuer: "MathWorks", note: "", image: null },
+  { name: "Calculations with Vectors and Matrices", issuer: "MathWorks", note: "", image: null },
+  { name: "Machine Learning Onramp", issuer: "MathWorks", note: "100% completed", image: null },
+];
