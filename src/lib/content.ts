@@ -1,4 +1,6 @@
+import fusionCertificate from "@/assets/fusion-hardware-hackathon-certificate.jpg.asset.json";
 import hackathonCertificate from "@/assets/hackathon-certificate.jpg.asset.json";
+import machineLearningOnramp from "@/assets/machine-learning-onramp-certificate.jpg.asset.json";
 import matlabOnramp from "@/assets/matlab-onramp-certificate.jpg.asset.json";
 import vectorsMatrices from "@/assets/vectors-matrices-certificate.jpg.asset.json";
 
@@ -106,6 +108,12 @@ export const HACKATHON = {
   image: hackathonCertificate.url,
 } as const;
 
+export const FUSION_CERTIFICATE = {
+  image: fusionCertificate.url,
+  alt: "Certificate of Participation in FUSION 2026, the 24-Hours Hardware Hackathon at KPR Institute of Engineering and Technology, on the Healthcare and Assistive Technology theme",
+  caption: "Certificate of Participation · 04–05 December 2026",
+} as const;
+
 export const ACTIVITIES = [
   "FUSION 2026 – 24-Hours Hardware Hackathon",
   "Healthcare and Assistive Technology theme",
@@ -131,5 +139,10 @@ export const CERTIFICATIONS: ReadonlyArray<Certification> = [
     note: "100% completed",
     image: vectorsMatrices.url,
   },
-  { name: "Machine Learning Onramp", issuer: "MathWorks", note: "100% completed", image: null },
+  {
+    name: "Machine Learning Onramp",
+    issuer: "MathWorks",
+    note: "100% completed",
+    image: machineLearningOnramp.url,
+  },
 ];

@@ -20,6 +20,7 @@ import {
   CERTIFICATIONS,
   EDUCATION,
   FACTS,
+  FUSION_CERTIFICATE,
   HACKATHON,
   PROJECT,
   SERVICES,
@@ -307,6 +308,23 @@ export function Achievements() {
                 </li>
               ))}
             </ul>
+            <a
+              href={FUSION_CERTIFICATE.image}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Open the hardware hackathon certificate"
+              className="mt-6 block overflow-hidden rounded-2xl border border-border"
+            >
+              <img
+                src={FUSION_CERTIFICATE.image}
+                alt={FUSION_CERTIFICATE.alt}
+                loading="lazy"
+                width={723}
+                height={512}
+                className="w-full transition-transform duration-500 hover:scale-105"
+              />
+            </a>
+            <p className="mt-3 text-sm text-muted-foreground">{FUSION_CERTIFICATE.caption}</p>
           </div>
         </Reveal>
       </div>
