@@ -1,0 +1,100 @@
+export const EMAIL = "aadityayadav9001@gmail.com";
+export const LINKEDIN = "https://www.linkedin.com/in/aaditya-yadav-8755213a2/";
+
+export const NAV_LINKS = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Services", href: "#services" },
+  { label: "Achievements", href: "#achievements" },
+  { label: "Contact", href: "#contact" },
+] as const;
+
+export const TITLES = [
+  "Computer Science Engineering Student",
+  "Aspiring Software Developer",
+  "Python Programmer",
+  "Future AI & ML Engineer",
+] as const;
+
+export const INTRO =
+  "I'm a passionate Computer Science Engineering student at KPR Institute of Engineering and Technology. I enjoy exploring technology, programming, web development and artificial intelligence. I love learning new skills, participating in hackathons and transforming creative ideas into practical projects.";
+
+export const ABOUT = [
+  "I'm Aaditya Yadav, currently pursuing my Bachelor of Engineering in Computer Science and Engineering at KPR Institute of Engineering and Technology, Tamil Nadu, India.",
+  "I am enthusiastic about programming, web development, artificial intelligence and emerging technologies. I enjoy solving problems, developing innovative projects and continuously improving my technical knowledge.",
+  "My goal is to become a skilled software engineer and build technology-driven solutions that make a positive impact.",
+] as const;
+
+export const EDUCATION = [
+  { label: "Degree", value: "B.E. Computer Science and Engineering" },
+  { label: "Institution", value: "KPR Institute of Engineering and Technology" },
+  { label: "Academic Period", value: "2026–2030" },
+  { label: "Status", value: "Currently Pursuing" },
+] as const;
+
+export type SkillLevel = "Beginner" | "Learning" | "Developing";
+
+export const SKILLS: ReadonlyArray<{ name: string; level: SkillLevel; mark: string }> = [
+  { name: "C Programming", level: "Developing", mark: "C" },
+  { name: "Python", level: "Developing", mark: "Py" },
+  { name: "HTML", level: "Developing", mark: "</>" },
+  { name: "CSS", level: "Learning", mark: "{ }" },
+  { name: "JavaScript", level: "Learning", mark: "JS" },
+  { name: "MATLAB", level: "Learning", mark: "M" },
+  { name: "Machine Learning", level: "Beginner", mark: "ML" },
+];
+
+export const PROJECT = {
+  title: "Smart Room Monitoring System",
+  summary:
+    "An IoT-based smart room monitoring solution designed to monitor environmental conditions and detect potentially hazardous gas or smoke.",
+  detail:
+    "An ESP32 reads an MQ-2 gas and smoke sensor and a DHT11 temperature and humidity sensor, and shows the live readings on a monitoring dashboard. When gas or smoke is detected, an LED lights up as an alert.",
+  tech: [
+    "ESP32",
+    "MQ-2 Gas and Smoke Sensor",
+    "DHT11 Temperature and Humidity Sensor",
+    "Arduino IDE",
+    "Monitoring Dashboard",
+  ],
+  features: [
+    "Gas and smoke detection",
+    "Temperature monitoring",
+    "Humidity monitoring",
+    "Real-time sensor data monitoring",
+    "LED-based alert indication",
+  ],
+} as const;
+
+export const SERVICES = [
+  {
+    title: "Basic Frontend Development",
+    text: "Creating simple, responsive and attractive web interfaces using HTML, CSS and JavaScript.",
+  },
+  {
+    title: "Python Programming",
+    text: "Basic Python programming and beginner-level coding solutions.",
+  },
+  {
+    title: "Student Project Development",
+    text: "Helping develop and implement academic and technical project ideas.",
+  },
+  {
+    title: "AI & Machine Learning Projects",
+    text: "Exploring beginner-level machine learning concepts and practical implementations.",
+  },
+] as const;
+
+export const ACTIVITIES = [
+  "FUSION 2026 – 24-Hours Hardware Hackathon",
+  "Healthcare and Assistive Technology theme",
+  "Project Expo – Hot Air Balloon",
+] as const;
+
+export const CERTIFICATIONS = [
+  { name: "MATLAB Onramp", issuer: "MathWorks", note: "" },
+  { name: "Calculations with Vectors and Matrices", issuer: "MathWorks", note: "" },
+  { name: "Machine Learning Onramp", issuer: "MathWorks", note: "100% completed" },
+] as const;
